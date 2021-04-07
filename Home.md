@@ -489,3 +489,7 @@ Enter host password for user 'Kristian-Tan':
   },
 ```
 - we got that commit_2_good have hash of ```4a3f751423e750326c463ac400812a4f51f768a8```
+- attempt to create a new branch that points to that hash
+```
+$ curl -u Kristian-Tan -X POST -d '{"ref":"refs/heads/branch-recover-commit_2_good", "sha":"4a3f751423e750326c463ac400812a4f51f768a8"}' https://api.github.com/repos/Kristian-Tan/coba-recover-forced-push/git/refs
+```
