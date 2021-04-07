@@ -491,5 +491,93 @@ Enter host password for user 'Kristian-Tan':
 - we got that commit_2_good have hash of ```4a3f751423e750326c463ac400812a4f51f768a8```
 - attempt to create a new branch that points to that hash
 ```
-$ curl -u Kristian-Tan -X POST -d '{"ref":"refs/heads/branch-recover-commit_2_good", "sha":"4a3f751423e750326c463ac400812a4f51f768a8"}' https://api.github.com/repos/Kristian-Tan/coba-recover-forced-push/git/refs
+$ curl -u Kristian-Tan -X POST -d '{"ref":"refs/heads/recover1", "sha":"4a3f751423e750326c463ac400812a4f51f768a8"}' https://api.github.com/repos/Kristian-Tan/coba-recover-forced-push/git/refs
+
+Enter host password for user 'Kristian-Tan':
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest/reference/git#create-a-reference"
+}
+```
+
+- it seems that we cannot create a reference (branch) for that commit (maybe I make a mistake somewhere, or maybe the branch is already permanently deleted by github since it's already force pushed)
+
+- another attempt: using `git reflog`
+```
+$ git reflog
+
+726b9ca (HEAD -> master, origin/master, origin/HEAD) HEAD@{0}: commit: commit_3
+52710b6 HEAD@{1}: commit (amend): commit_2_bad
+4a3f751 HEAD@{2}: commit: commit_2_good
+87aafec HEAD@{3}: commit: commit_1
+1592784 HEAD@{4}: clone: from github.com:Kristian-Tan/coba-recover-forced-push.git
+
+$ git checkout 4a3f751
+
+Note: switching to '4a3f751'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 4a3f751 commit_2_good
+
+$ git status
+
+HEAD detached at 4a3f751
+nothing to commit, working tree clean
+
+$ ls -al
+
+total 4
+drwxr-xr-x  3 kristian kristian  120 Apr  7 15:57 .
+drwxrwxrwt 21 root     root      600 Apr  7 15:55 ..
+-rw-r--r--  1 kristian kristian    0 Apr  7 15:29 commit_1
+-rw-r--r--  1 kristian kristian    0 Apr  7 15:57 commit_2_good
+drwxr-xr-x  8 kristian kristian  280 Apr  7 15:57 .git
+-rw-r--r--  1 kristian kristian 1652 Apr  7 15:26 README.md
+```
+
+- using `git reflog` seems like a success, BUT you have to run it in local repository that you force pushed from (you cannot run it from a newly cloned repository)
+
+- attempt to recover from outside of local repository that you force pushed from (failed)
+```
+$ git clone --branch 4a3f751 git@github.com:Kristian-Tan/coba-recover-forced-push.git
+
+Cloning into 'coba-recover-forced-push'...
+fatal: Remote branch 4a3f751 not found in upstream origin
+
+$ git clone --branch 4a3f751423e750326c463ac400812a4f51f768a8 git@github.com:Kristian-Tan/coba-recover-forced-push.git
+
+Cloning into 'coba-recover-forced-push'...
+fatal: Remote branch 4a3f751423e750326c463ac400812a4f51f768a8 not found in upstream origin
+
+$ git clone git@github.com:Kristian-Tan/coba-recover-forced-push.gitCloning into 'coba-recover-forced-push'...
+
+remote: Enumerating objects: 10, done.
+remote: Counting objects: 100% (10/10), done.
+remote: Compressing objects: 100% (7/7), done.
+remote: Total 10 (delta 2), reused 6 (delta 1), pack-reused 0
+Receiving objects: 100% (10/10), done.
+Resolving deltas: 100% (2/2), done.
+
+$ cd coba-recover-forced-push/
+$ git checkout 4a3f751423e750326c463ac400812a4f51f768a8
+
+fatal: reference is not a tree: 4a3f751423e750326c463ac400812a4f51f768a8
+
+$ git reflog
+
+726b9ca (HEAD -> master, origin/master, origin/HEAD) HEAD@{0}: clone: from github.com:Kristian-Tan/coba-recover-forced-push.git
 ```
