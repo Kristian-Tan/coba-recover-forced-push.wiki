@@ -168,7 +168,7 @@ Enter host password for user 'Kristian-Tan':
         {
           "sha": "726b9ca742619c59ed7efa7f3ae0d1fc9a5aaf13",
           "author": {
-            "email": "kristiantanuwijaya@staff.ubaya.ac.id",
+            "email": "myemail@myprovider",
             "name": "Kristian"
           },
           "message": "commit_3",
@@ -238,7 +238,7 @@ Enter host password for user 'Kristian-Tan':
         {
           "sha": "52710b6e7c0383382444ec0d2242b26be38adb58",
           "author": {
-            "email": "kristiantanuwijaya@staff.ubaya.ac.id",
+            "email": "myemail@myprovider",
             "name": "Kristian"
           },
           "message": "commit_2_bad",
@@ -277,7 +277,7 @@ Enter host password for user 'Kristian-Tan':
         {
           "sha": "4a3f751423e750326c463ac400812a4f51f768a8",
           "author": {
-            "email": "kristiantanuwijaya@staff.ubaya.ac.id",
+            "email": "myemail@myprovider",
             "name": "Kristian"
           },
           "message": "commit_2_good",
@@ -347,7 +347,7 @@ Enter host password for user 'Kristian-Tan':
         {
           "sha": "87aafec7ddcb261425cfe00ce74ba3b7d51c66f4",
           "author": {
-            "email": "kristiantanuwijaya@staff.ubaya.ac.id",
+            "email": "myemail@myprovider",
             "name": "Kristian"
           },
           "message": "commit_1",
@@ -475,7 +475,7 @@ Enter host password for user 'Kristian-Tan':
         {
           "sha": "4a3f751423e750326c463ac400812a4f51f768a8",
           "author": {
-            "email": "kristiantanuwijaya@staff.ubaya.ac.id",
+            "email": "myemail@myprovider",
             "name": "Kristian"
           },
           "message": "commit_2_good",
@@ -659,25 +659,25 @@ Successfully rebased and updated refs/heads/master.
 $ git log
 
 commit 726b9ca742619c59ed7efa7f3ae0d1fc9a5aaf13 (HEAD -> master)
-Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Author: Kristian <myemail@myprovider>
 Date:   Wed Apr 7 15:34:50 2021 +0700
 
     commit_3
 
 commit 4a3f751423e750326c463ac400812a4f51f768a8 (recover1)
-Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Author: Kristian <myemail@myprovider>
 Date:   Wed Apr 7 15:31:38 2021 +0700
 
     commit_2_good
 
 commit 87aafec7ddcb261425cfe00ce74ba3b7d51c66f4
-Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Author: Kristian <myemail@myprovider>
 Date:   Wed Apr 7 15:29:30 2021 +0700
 
     commit_1
 
 commit 15927842cac8305bebbf810d83c42f7574c17537
-Author: Kristian Tanuwijaya <tanuwijaya.kristian@gmail.com>
+Author: Kristian Tanuwijaya <myemail@myprovider>
 Date:   Wed Apr 7 15:25:45 2021 +0700
 
     initial_commit
