@@ -581,3 +581,104 @@ $ git reflog
 
 726b9ca (HEAD -> master, origin/master, origin/HEAD) HEAD@{0}: clone: from github.com:Kristian-Tan/coba-recover-forced-push.git
 ```
+
+- recovering by creating a branch
+```
+$ git checkout 4a3f751423e750326c463ac400812a4f51f768a8
+
+Note: switching to '4a3f751'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 4a3f751 commit_2_good
+
+$ git branch recover1
+$ git checkout recover1
+
+Switched to branch 'recover1'
+
+```
+
+- rebasing to get desired history `(initial_commit) <- (commit_1) <- (commit_2_good) <- (commit_3) <- [master,head]`
+```
+$ git checkout master
+
+Switched to branch 'master'
+
+$ git rebase -i recover1
+```
+- interactive terminal shows up GNU Nano (since it's my default text editor), edit the file as such (comment out `commit_2_bad`)
+```
+  GNU nano 5.6.1                                                                        /tmp/coba-recover-forced-push-1/.git/rebase-merge/git-rebase-todo                                                                         Modified  
+# pick a123eb8 commit_2_bad
+pick 00db663 commit_3
+
+# Rebase 3baa9f0..00db663 onto 3baa9f0 (2 commands)
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# f, fixup <commit> = like "squash", but discard this commit's log message
+# x, exec <command> = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop <commit> = remove commit
+# l, label <label> = label current HEAD with a name
+# t, reset <label> = reset HEAD to a label
+# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
+# .       create a merge commit using the original merge commit's
+# .       message (or the oneline, if no original merge commit was
+# .       specified). Use -c <commit> to reword the commit message.
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+
+```
+- result: 
+```
+Successfully rebased and updated refs/heads/master.
+
+$ git log
+
+commit 726b9ca742619c59ed7efa7f3ae0d1fc9a5aaf13 (HEAD -> master)
+Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Date:   Wed Apr 7 15:34:50 2021 +0700
+
+    commit_3
+
+commit 4a3f751423e750326c463ac400812a4f51f768a8 (recover1)
+Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Date:   Wed Apr 7 15:31:38 2021 +0700
+
+    commit_2_good
+
+commit 87aafec7ddcb261425cfe00ce74ba3b7d51c66f4
+Author: Kristian <kristiantanuwijaya@staff.ubaya.ac.id>
+Date:   Wed Apr 7 15:29:30 2021 +0700
+
+    commit_1
+
+commit 15927842cac8305bebbf810d83c42f7574c17537
+Author: Kristian Tanuwijaya <tanuwijaya.kristian@gmail.com>
+Date:   Wed Apr 7 15:25:45 2021 +0700
+
+    initial_commit
+```
